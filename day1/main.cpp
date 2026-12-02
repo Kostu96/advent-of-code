@@ -27,10 +27,7 @@ int main()
     const auto ids = read_file_as_numbers();
     std::cout << "Read " << ids.size() << " ids\n";
 
-    std::unordered_map<uint32_t, uint32_t> freq_map;
-    for (uint32_t id : ids) {
-        freq_map[id]++;
-    }
+    const auto freq_map = get_frequency(ids);
     
     {
         std::array<std::pair<uint32_t, uint32_t>, 3> max{};

@@ -4,6 +4,8 @@ project(advent_of_code_2026 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
+set_property(GLOBAL PROPERTY USE_FOLDERS ON)
+
 if(MSVC)
     add_compile_options(/W4 /WX /permissive-)
 else()
