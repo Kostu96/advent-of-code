@@ -18,7 +18,7 @@ const std::unordered_map<char, int> steps_map = {
 
 int main()
 {
-    const auto program = read_file();
+    const auto program = read_file_as_string();
 
     {
         uint32_t distance = 0;
@@ -48,4 +48,6 @@ int main()
         // This would not work if any of the frequencies were 0
         std::println("Answer 2: {}", distance);
     }
+
+    return 0;
 }

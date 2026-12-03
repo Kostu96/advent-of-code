@@ -1,17 +1,15 @@
+#include "common.hpp"
+
 #include <iostream>
-#include <fstream>
 #include <string>
 #include <array>
+#include <span>
 
-unsigned int part1()
-{
-    std::ifstream fin("input.txt");
-    std::string str{};
+namespace {
 
+unsigned int part1(std::span<const std::string> input) {
     unsigned int total = 0;
-
-    while (std::getline(fin, str))
-    {
+    for (const auto& str : input) {
         char c = str[str.find_first_of("123456789")];
         int a = (c - '0') * 10;
         c = str[str.find_last_of("123456789")];
@@ -19,21 +17,15 @@ unsigned int part1()
         total += a;
     }
 
-    fin.close();
     return total;
 }
 
-unsigned int part2()
-{
+unsigned int part2(std::span<const std::string> input) {
     std::array<const char*, 9> digitStrs{
         "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"
     };
     unsigned int total = 0;
-    std::ifstream fin("input.txt");
-    std::string str{};
-
-    while (std::getline(fin, str))
-    {
+    for (const auto& str : input) {
         unsigned int first_digit = 0, second_digit = 0;
 
         auto pos1 = str.size();
@@ -72,14 +64,16 @@ unsigned int part2()
         total += number;
     }
 
-    fin.close();
     return total;
 }
 
-int main()
-{
-    std::cout << "part1: " << part1() << '\n';
-    std::cout << "part2: " << part2() << '\n';
+}
+
+int main() {
+    const auto input = read_file_lines_as_strings();
+
+    std::cout << "part1: " << part1(input) << '\n';
+    std::cout << "part2: " << part2(input) << '\n';
 
     return 0;
 }

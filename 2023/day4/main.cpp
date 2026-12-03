@@ -1,17 +1,15 @@
+#include "common.hpp"
+
 #include <iostream>
-#include <fstream>
-#include <vector>
+#include <span>
 #include <sstream>
 #include <algorithm>
 
-unsigned int part1()
-{
-    unsigned int total = 0;
+namespace {
 
-    std::ifstream fin("input.txt");
-    std::string str{};
-    while (std::getline(fin, str))
-    {
+unsigned int part1(std::span<const std::string> input) {
+    unsigned int total = 0;
+    for (const auto& str : input) {
         auto colonPos = str.find_first_of(':');
         auto pipePos = str.find_first_of('|', colonPos + 1);
         auto str1 = str.substr(colonPos + 1, pipePos - colonPos - 2);
@@ -35,27 +33,21 @@ unsigned int part1()
         total += points;
     }
 
-    fin.close();
     return total;
 }
 
-unsigned int sum_points(const std::vector<unsigned int>& matches, size_t start, size_t count)
-{
+unsigned int sum_points(std::span<const unsigned int> matches, size_t start, size_t count) {
     unsigned int total = 0;
-    for (size_t i = start; i < start + count && i < matches.size(); i++)
-    {
+    for (size_t i = start; i < start + count && i < matches.size(); i++) {
         total += 1 + sum_points(matches, i + 1, matches[i]);
     }
+
     return total;
 }
 
-unsigned int part2()
-{
-    std::ifstream fin("input.txt");
-    std::string str{};
+unsigned int part2(std::span<const std::string> input) {
     std::vector<unsigned int> matches;
-    while (std::getline(fin, str))
-    {
+    for (const auto& str : input) {
         auto colonPos = str.find_first_of(':');
         auto pipePos = str.find_first_of('|', colonPos + 1);
         auto str1 = str.substr(colonPos + 1, pipePos - colonPos - 2);
@@ -76,13 +68,16 @@ unsigned int part2()
         }
     }
 
-    fin.close();
     return sum_points(matches, 0, matches.size());
 }
 
-int main()
-{
-    std::cout << "part1: " << part1() << '\n';
-    std::cout << "part2: " << part2() << '\n';
+}
+
+int main() {
+    const auto input = read_file_lines_as_strings();
+
+    std::cout << "part1: " << part1(input) << '\n';
+    std::cout << "part2: " << part2(input) << '\n';
+    
     return 0;
 }

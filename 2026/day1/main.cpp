@@ -73,4 +73,6 @@ int main()
         uint32_t answer2 = min[0].first * min[1].first * min[2].first;
         std::println("Answer 2: {}", answer2);
     }
+
+    return 0;
 }

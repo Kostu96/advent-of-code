@@ -1,7 +1,11 @@
+#include "common.hpp"
+
 #include <iostream>
-#include <fstream>
+#include <span>
 #include <sstream>
 #include <vector>
+
+namespace {
 
 bool isSetPossible(unsigned int red, unsigned int green, unsigned int blue)
 {
@@ -16,7 +20,7 @@ bool isSetPossible(unsigned int red, unsigned int green, unsigned int blue)
     return true;
 }
 
-std::vector<std::string> parseGame(std::string &game)
+std::vector<std::string> parseGame(std::string& game)
 {
     std::vector<std::string> sets{};
 
@@ -34,13 +38,9 @@ std::vector<std::string> parseGame(std::string &game)
     return sets;
 }
 
-int part1()
-{
+int part1(std::span<const std::string> input) {
     unsigned int total = 0;
-    std::ifstream fin("input.txt");
-    std::string str{};
-    while (std::getline(fin, str))
-    {
+    for (const auto& str : input) {
         auto colonPos = str.find_first_of(':');
         auto str1 = str.substr(0, colonPos);
         auto str2 = str.substr(colonPos + 1);
@@ -50,7 +50,7 @@ int part1()
         unsigned int gameID;
         ss >> temp;
         ss >> gameID;
-        
+
         auto sets = parseGame(str2);
 
         bool possible = true;
@@ -83,17 +83,12 @@ int part1()
         }
     }
 
-    fin.close();
     return total;
 }
 
-int part2()
-{
+int part2(std::span<const std::string> input) {
     unsigned int total = 0;
-    std::ifstream fin("input.txt");
-    std::string str{};
-    while (std::getline(fin, str))
-    {
+    for (const auto& str : input) {
         auto colonPos = str.find_first_of(':');
         auto str1 = str.substr(0, colonPos);
         auto str2 = str.substr(colonPos + 1);
@@ -103,7 +98,7 @@ int part2()
         unsigned int gameID;
         ss >> temp;
         ss >> gameID;
-        
+
         auto sets = parseGame(str2);
         unsigned int min_red = 0, min_green = 0, min_blue = 0;
         for (auto& set : sets)
@@ -131,14 +126,16 @@ int part2()
         total += min_red * min_green * min_blue;
     }
 
-    fin.close();
     return total;
 }
 
-int main()
-{
-    std::cout << "part1: " << part1() << '\n';
-    std::cout << "part2: " << part2() << '\n';
+}
+
+int main() {
+    const auto input = read_file_lines_as_strings();
+
+    std::cout << "part1: " << part1(input) << '\n';
+    std::cout << "part2: " << part2(input) << '\n';
 
     return 0;
 }
