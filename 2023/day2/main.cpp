@@ -59,10 +59,10 @@ int part1()
             unsigned int current_red = 0, current_green = 0, current_blue = 0;
             unsigned int number;
             char ch;
-            std::stringstream ss(set);
+            std::stringstream set_ss(set);
             do {
-                ss >> number;
-                ss >> temp;
+                set_ss >> number;
+                set_ss >> temp;
                 ch = temp[temp.size() - 1];
                 if (ch == ',') temp = temp.substr(0, temp.size() - 1);
 
@@ -111,10 +111,10 @@ int part2()
             unsigned int current_red = 0, current_green = 0, current_blue = 0;
             unsigned int number;
             char ch;
-            std::stringstream ss(set);
+            std::stringstream set_ss(set);
             do {
-                ss >> number;
-                ss >> temp;
+                set_ss >> number;
+                set_ss >> temp;
                 ch = temp[temp.size() - 1];
                 if (ch == ',') temp = temp.substr(0, temp.size() - 1);
 

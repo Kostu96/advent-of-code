@@ -1,5 +1,6 @@
 #include <iostream>
 #include <fstream>
+#include <string>
 #include <vector>
 
 unsigned int part1(const std::vector<std::string> &schematic)
